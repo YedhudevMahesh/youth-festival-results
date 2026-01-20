@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Youth Festival Results</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #27ae60;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #219150;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #34495e;
+      color: white;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2c3e50;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>College Youth Festival</h1>
+  <p>Official Results Portal</p>
+</header>
+
+<div class="container">
+  <h2>Admin Login</h2>
+  <div id="loginBox">
+    <input type="password" id="adminPass" placeholder="Enter Admin Password" />
+    <button onclick="login()">Login</button>
+  </div>
+  <div id="adminPanel" style="display:none;">
+  <h2>Upload Event Result</h2>
+
+<!-- College Logo -->
+<div style="text-align:center;margin-bottom:20px;">
+  <img src="logo.png" alt="College Logo" style="max-height:120px;" />
+  <p style="font-size:14px;color:#666;">(Replace logo.png with your college logo)</p>
+</div>
+
+  <label for="event">Event Name</label>
+  <select id="event">
+    <option value="">-- Select Event --</option>
+    <option>Group Dance</option>
+    <option>Solo Dance</option>
+    <option>Group Song</option>
+    <option>Solo Song</option>
+    <option>Classical Dance</option>
+    <option>Mime</option>
+    <option>Skits</option>
+    <option>Drama</option>
+    <option>Mono Act</option>
+    <option>Stand-up Comedy</option>
+    <option>Debate</option>
+    <option>Elocution</option>
+    <option>Poetry Recitation</option>
+    <option>Essay Writing</option>
+    <option>Quiz</option>
+    <option>Poster Making</option>
+    <option>Cartooning</option>
+    <option>Water Colour</option>
+    <option>Oil Painting</option>
+    <option>Pencil Drawing</option>
+    <option>Photography</option>
+    <option>Short Film</option>
+    <option>Spot Photography</option>
+    <option>Clay Modelling</option>
+    <option>Collage</option>
+    <option>Rangoli</option>
+    <option>Mehndi</option>
+    <option>Calligraphy</option>
+    <option>Face Painting</option>
+    <option>Floral Arrangement</option>
+    <option>Vegetable Carving</option>
+    <option>Eastern Instrument</option>
+    <option>Western Instrument</option>
+    <option>Folk Dance</option>
+    <option>Folk Song</option>
+    <option>Light Music</option>
+    <option>Classical Music</option>
+    <option>Mime Solo</option>
+    <option>Mime Group</option>
+    <option>Street Play</option>
+    <option>Fashion Show</option>
+    <option>Western Dance</option>
+    <option>Eastern Dance</option>
+    <option>Quiz General</option>
+    <option>Science Quiz</option>
+    <option>Maths Quiz</option>
+    <option>IT Quiz</option>
+    <option>Extempore</option>
+    <option>Anchoring</option>
+    <option>Choreography</option>
+    <option>Short Story Writing</option>
+    <option>Travelogue</option>
+    <option>Creative Writing</option>
+    <option>Speech</option>
+    <option>News Reading</option>
+    <option>Documentary</option>
+    <option>Reel Making</option>
+    <option>Instagram Reel</option>
+    <option>Youth Parliament</option>
+    <option>Mock Press</option>
+    <option>Model Making</option>
+    <option>Best Manager</option>
+    <option>Treasure Hunt</option>
+    <option>Ad Making</option>
+    <option>Spot Painting</option>
+    <option>Poster Designing</option>
+    <option>Digital Art</option>
+    <option>Logo Designing</option>
+    <option>Creative Installation</option>
+    <option>Drama Script Writing</option>
+    <option>Poem Writing</option>
+    <option>Essay Malayalam</option>
+    <option>Essay English</option>
+  </select>
+
+  <label for="college">College Name</label>
+  <input type="text" id="college" placeholder="e.g. ABC College" />
+
+  <label for="category">Item Category</label>
+  <select id="category">
+    <option value="Individual">Individual</option>
+    <option value="Group">Group</option>
+  </select>
+
+  <label for="position">Position</label>
+  <select id="position">
+    <option value="First">First</option>
+    <option value="Second">Second</option>
+    <option value="Third">Third</option>
+  </select>
+
+  <label for="points">Points</label>
+  <input type="number" id="points" placeholder="e.g. 10" />
+
+  <button onclick="addResult()">Add Result</button>
+
+  <h2>Published Results (Public View)</h2>
+  <p style="color:#555;">Anyone can view results. Only admin can add.</p>
+  <table id="resultsPublic">
+    <thead>
+      <tr>
+        <th>Event</th>
+        <th>College</th>
+        <th>Position</th>
+        <th>Points</th>
+      </tr>
+    </thead>
+    <tbody id="resultsTable">
+    </tbody>
+  </table>
+
+  <h2>Overall Championship Leaderboard</h2>
+  <p style="color:#555;">Auto-ranked based on total points</p>
+  <table>
+    <thead>
+      <tr><th>College</th><th>Total Points</th></tr>
+    </thead>
+    <tbody id="overallTable"></tbody>
+  </table>
+
+  <h2>Bulk Upload (Excel-style)</h2>
+  <p style="color:#555;">Paste data row by row: Event, Category, College, Position</p>
+  <textarea id="bulkData" rows="6" style="width:100%;"></textarea>
+  <button onclick="bulkUpload()">Upload Bulk Results</button>
+
+  <h2>Print / PDF</h2>
+  <button onclick="window.print()">Print / Save as PDF</button
+  </table>
+
+</div>
+</div>
+
+<footer>
+  <p>© 2026 College Youth Festival Committee</p>
+</footer>
+
+<script>
+  const ADMIN_PASSWORD = "festival123";
+  const pointsMap = {
+    Individual: { First: 5, Second: 3, Third: 1 },
+    Group: { First: 10, Second: 6, Third: 2 }
+  };
+
+  function login() {
+    const pass = document.getElementById('adminPass').value;
+    if (pass === ADMIN_PASSWORD) {
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+    } else {
+      alert('Wrong password');
+    }
+  }
+
+  function addResult() {
+    const event = document.getElementById('event').value;
+    const college = document.getElementById('college').value;
+    const category = document.getElementById('category').value;
+    const position = document.getElementById('position').value;
+    const points = pointsMap[category][position];
+
+    if (!event || !college) {
+      alert('Please fill all fields');
+      return;
+    }
+
+    const table = document.getElementById('resultsTable');
+    const row = table.insertRow();
+    row.insertCell(0).innerText = event;
+    row.insertCell(1).innerText = college;
+    row.insertCell(2).innerText = position;
+    row.insertCell(3).innerText = points;
+
+    updateOverall(college, points);
+  }
+
+  function updateOverall(college, points) {
+    const table = document.getElementById('overallTable');
+    let found = false;
+
+    for (let i = 0; i < table.rows.length; i++) {
+      if (table.rows[i].cells[0].innerText === college) {
+        table.rows[i].cells[1].innerText =
+          parseInt(table.rows[i].cells[1].innerText) + points;
+        found = true;
+      }
+    }
+
+    if (!found) {
+      const row = table.insertRow();
+      row.insertCell(0).innerText = college;
+      row.insertCell(1).innerText = points;
+    }
+  }
+</script>
+
+</body>
+</html>
